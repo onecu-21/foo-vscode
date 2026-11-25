@@ -4,7 +4,7 @@
   "description": "%description%",
   "version": "0.0.1",
   "publisher": "onecu-21",
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/onecu-21/foo-vscode"
