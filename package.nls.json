@@ -1,0 +1,17 @@
+{
+  "displayName": "foo — BOJ workspace",
+  "description": "Sidebar and buttons for the foo Baekjoon Online Judge CLI.",
+  "view.workbooks": "Workbooks",
+  "view.workbooks.welcome": "No workbook registered yet.\n[Add workbook](command:foo.remember)\nRun `foo init` in a terminal first if you haven't set up foo.",
+  "command.start": "Start (current problem)",
+  "command.before": "Previous problem",
+  "command.next": "Next problem",
+  "command.openProblem": "Open problem by number",
+  "command.remember": "Add or select workbook",
+  "command.openInBrowser": "Open in browser",
+  "command.refresh": "Refresh",
+  "command.menu": "Show menu",
+  "config.executablePath": "Path to the `foo` executable. Leave as `foo` to use `PATH`.",
+  "config.openBrowser": "Open the problem page in the system browser when moving to a problem.",
+  "config.openFolderIn": "Where to open the problem folder."
+}

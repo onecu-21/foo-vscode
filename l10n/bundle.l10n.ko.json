@@ -1,0 +1,23 @@
+{
+  "Could not find the foo executable ({0}). Set foo.executablePath.": "foo 실행 파일({0})을 찾을 수 없습니다. foo.executablePath를 설정하세요.",
+  "Open problem": "문제 열기",
+  "Could not read foo settings: {0}": "foo 설정을 읽을 수 없습니다: {0}",
+  "Problem number": "문제 번호",
+  "Enter a number.": "숫자를 입력하세요.",
+  "foo is not set up. Run `foo init` in a terminal.": "foo가 설정되지 않았습니다. 터미널에서 `foo init`을 실행하세요.",
+  "Import from saved HTML…": "저장한 HTML에서 가져오기…",
+  "Enter title and problem numbers…": "제목과 문제 번호 직접 입력…",
+  "Select a stored workbook or add a new one": "저장된 문제집을 선택하거나 새로 추가하세요",
+  "Workbook or step URL": "문제집 또는 단계별 URL",
+  "Use a /workbook/view/<ID> or /step/<ID> URL.": "/workbook/view/<ID> 또는 /step/<ID> URL을 입력하세요.",
+  "Import": "가져오기",
+  "Workbook title": "문제집 제목",
+  "Problem numbers in workbook order, comma-separated": "문제집 순서대로 쉼표로 구분한 문제 번호",
+  "Use comma-separated numbers.": "쉼표로 구분한 숫자를 입력하세요.",
+  "Workbook saved. Press Start to open the current problem.": "문제집을 저장했습니다. 시작을 눌러 현재 문제를 여세요.",
+  "Next problem": "다음 문제",
+  "Previous problem": "이전 문제",
+  "Open in browser": "브라우저에서 열기",
+  "Open problem by number": "번호로 문제 열기",
+  "Add or select workbook": "문제집 추가 또는 선택"
+}

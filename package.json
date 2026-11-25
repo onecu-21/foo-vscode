@@ -1,0 +1,181 @@
+{
+  "name": "foo-vscode",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.0.1",
+  "publisher": "onecu-21",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onecu-21/foo"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "type": "module",
+  "main": "./dist/extension.cjs",
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "foo",
+          "title": "foo",
+          "icon": "media/foo.svg"
+        }
+      ]
+    },
+    "views": {
+      "foo": [
+        {
+          "id": "foo.workbooks",
+          "name": "%view.workbooks%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "foo.workbooks",
+        "contents": "%view.workbooks.welcome%"
+      }
+    ],
+    "commands": [
+      {
+        "command": "foo.start",
+        "title": "%command.start%",
+        "category": "foo",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "foo.before",
+        "title": "%command.before%",
+        "category": "foo",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "foo.next",
+        "title": "%command.next%",
+        "category": "foo",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "foo.openProblem",
+        "title": "%command.openProblem%",
+        "category": "foo"
+      },
+      {
+        "command": "foo.remember",
+        "title": "%command.remember%",
+        "category": "foo",
+        "icon": "$(add)"
+      },
+      {
+        "command": "foo.openInBrowser",
+        "title": "%command.openInBrowser%",
+        "category": "foo",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "foo.refresh",
+        "title": "%command.refresh%",
+        "category": "foo",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "foo.menu",
+        "title": "%command.menu%",
+        "category": "foo"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "foo.before",
+          "when": "view == foo.workbooks",
+          "group": "navigation@1"
+        },
+        {
+          "command": "foo.start",
+          "when": "view == foo.workbooks",
+          "group": "navigation@2"
+        },
+        {
+          "command": "foo.next",
+          "when": "view == foo.workbooks",
+          "group": "navigation@3"
+        },
+        {
+          "command": "foo.remember",
+          "when": "view == foo.workbooks",
+          "group": "navigation@4"
+        },
+        {
+          "command": "foo.refresh",
+          "when": "view == foo.workbooks",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "foo.openInBrowser",
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "foo.openInBrowser",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "foo",
+      "properties": {
+        "foo.executablePath": {
+          "type": "string",
+          "default": "foo",
+          "markdownDescription": "%config.executablePath%"
+        },
+        "foo.openBrowser": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.openBrowser%"
+        },
+        "foo.openFolderIn": {
+          "type": "string",
+          "enum": [
+            "currentWindow",
+            "newWindow"
+          ],
+          "default": "currentWindow",
+          "markdownDescription": "%config.openFolderIn%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "package": "npm run typecheck && node esbuild.mjs --production && vsce package --no-dependencies",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "dependencies": {
+    "smol-toml": "^1.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.100.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
