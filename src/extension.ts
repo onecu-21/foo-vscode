@@ -14,13 +14,25 @@ import {
   problemLanguage,
   problemUrl,
 } from "./fooState.ts";
+import {
+  type Ctx,
+  addTestCaseCommand,
+  importSamplesCommand,
+  runTestsCommand,
+  toggleSolvedCommand,
+  uploadCommand,
+} from "./problemCommands.ts";
+import { StatusStore } from "./problemStatus.ts";
 import { type Node, WorkbookTree } from "./workbookTree.ts";
 
 let state: FooState = { activeUrl: undefined, collections: [] };
 let config: FooConfig | undefined;
 
 export function activate(context: vscode.ExtensionContext): void {
-  const tree = new WorkbookTree();
+  const statusStore = new StatusStore(context.globalState);
+  const output = vscode.window.createOutputChannel("foo");
+  const ctx: Ctx = { status: statusStore, output, getState: () => state };
+  const tree = new WorkbookTree(statusStore);
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
   status.command = "foo.menu";
 
@@ -64,6 +76,12 @@ export function activate(context: vscode.ExtensionContext): void {
       }
     }),
     reg("foo.menu", menu),
+    reg("foo.runTests", (node?: Node) => runTestsCommand(ctx, node)),
+    reg("foo.addTestCase", (node?: Node) => addTestCaseCommand(ctx, node)),
+    reg("foo.importSamples", (node?: Node) => importSamplesCommand(ctx, node)),
+    reg("foo.toggleSolved", (node?: Node) => toggleSolvedCommand(ctx, node)),
+    reg("foo.uploadToGitHub", (node?: Node) => uploadCommand(ctx, node)),
+    output,
   );
 
   void refresh();
@@ -75,7 +93,7 @@ async function guarded(fn: () => Promise<unknown>): Promise<void> {
   try {
     await fn();
   } catch (e) {
-    const msg = e instanceof FooError ? e.message : String(e);
+    const msg = e instanceof Error ? e.message : String(e);
     vscode.window.showErrorMessage(`foo: ${msg}`);
   }
 }
@@ -216,6 +234,11 @@ async function menu(): Promise<void> {
   const items: (vscode.QuickPickItem & { command: string })[] = [
     { label: `$(arrow-right) ${vscode.l10n.t("Next problem")}`, command: "foo.next" },
     { label: `$(arrow-left) ${vscode.l10n.t("Previous problem")}`, command: "foo.before" },
+    { label: `$(beaker) ${vscode.l10n.t("Run tests")}`, command: "foo.runTests" },
+    { label: `$(add) ${vscode.l10n.t("Add test case")}`, command: "foo.addTestCase" },
+    { label: `$(file-code) ${vscode.l10n.t("Import samples from saved HTML")}`, command: "foo.importSamples" },
+    { label: `$(pass) ${vscode.l10n.t("Toggle accepted")}`, command: "foo.toggleSolved" },
+    { label: `$(github) ${vscode.l10n.t("Upload to GitHub")}`, command: "foo.uploadToGitHub" },
     { label: `$(globe) ${vscode.l10n.t("Open in browser")}`, command: "foo.openInBrowser" },
     { label: `$(search) ${vscode.l10n.t("Open problem by number")}`, command: "foo.openProblem" },
     { label: `$(add) ${vscode.l10n.t("Add or select workbook")}`, command: "foo.remember" },

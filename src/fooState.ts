@@ -124,3 +124,28 @@ const LANGUAGE_LABELS: Record<string, string> = {
 export function languageLabel(lang: string): string {
   return LANGUAGE_LABELS[lang] ?? lang;
 }
+
+/** Mirrors `Language::source_name` in foo's language.rs. */
+const SOURCE_NAMES: Record<string, string> = {
+  c: "main.c",
+  cpp: "main.cpp",
+  python: "main.py",
+  pypy: "main.py",
+  rust: "main.rs",
+  java: "Main.java",
+  go: "main.go",
+  javascript: "main.js",
+  kotlin: "Main.kt",
+  csharp: "main.cs",
+  cobol: "main.cob",
+};
+
+export function sourceName(lang: string): string | undefined {
+  return SOURCE_NAMES[lang];
+}
+
+/** Problem id of a folder directly under the workspace, e.g. `<workspace>/1000`. */
+export function problemIdFromDir(config: FooConfig, dir: string): number | undefined {
+  const rel = path.relative(config.workspace, dir);
+  return /^\d+$/.test(rel) ? Number(rel) : undefined;
+}

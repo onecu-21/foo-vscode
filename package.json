@@ -91,6 +91,34 @@
         "command": "foo.menu",
         "title": "%command.menu%",
         "category": "foo"
+      },
+      {
+        "command": "foo.runTests",
+        "title": "%command.runTests%",
+        "category": "foo",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "foo.addTestCase",
+        "title": "%command.addTestCase%",
+        "category": "foo"
+      },
+      {
+        "command": "foo.importSamples",
+        "title": "%command.importSamples%",
+        "category": "foo"
+      },
+      {
+        "command": "foo.toggleSolved",
+        "title": "%command.toggleSolved%",
+        "category": "foo",
+        "icon": "$(pass)"
+      },
+      {
+        "command": "foo.uploadToGitHub",
+        "title": "%command.uploadToGitHub%",
+        "category": "foo",
+        "icon": "$(github)"
       }
     ],
     "menus": {
@@ -116,22 +144,73 @@
           "group": "navigation@4"
         },
         {
-          "command": "foo.refresh",
+          "command": "foo.runTests",
           "when": "view == foo.workbooks",
           "group": "navigation@5"
+        },
+        {
+          "command": "foo.uploadToGitHub",
+          "when": "view == foo.workbooks",
+          "group": "navigation@6"
+        },
+        {
+          "command": "foo.refresh",
+          "when": "view == foo.workbooks",
+          "group": "navigation@7"
         }
       ],
       "view/item/context": [
         {
-          "command": "foo.openInBrowser",
+          "command": "foo.runTests",
           "when": "view == foo.workbooks && viewItem == problem",
-          "group": "inline"
-        }
-      ],
-      "commandPalette": [
+          "group": "inline@1"
+        },
         {
           "command": "foo.openInBrowser",
-          "when": "false"
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "inline@2"
+        },
+        {
+          "command": "foo.runTests",
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "1_test@1"
+        },
+        {
+          "command": "foo.addTestCase",
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "1_test@2"
+        },
+        {
+          "command": "foo.importSamples",
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "1_test@3"
+        },
+        {
+          "command": "foo.toggleSolved",
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "2_result@1"
+        },
+        {
+          "command": "foo.uploadToGitHub",
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "2_result@2"
+        },
+        {
+          "command": "foo.openInBrowser",
+          "when": "view == foo.workbooks && viewItem == problem",
+          "group": "3_open@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "foo.runTests",
+          "when": "resourceFilename =~ /^[mM]ain\\.(c|cpp|py|rs|java|go|js|kt|cs|cob)$/",
+          "group": "navigation@1"
+        },
+        {
+          "command": "foo.uploadToGitHub",
+          "when": "resourceFilename =~ /^[mM]ain\\.(c|cpp|py|rs|java|go|js|kt|cs|cob)$/",
+          "group": "navigation@2"
         }
       ]
     },
@@ -156,6 +235,160 @@
           ],
           "default": "currentWindow",
           "markdownDescription": "%config.openFolderIn%"
+        },
+        "foo.test.directory": {
+          "type": "string",
+          "default": "tests",
+          "markdownDescription": "%config.test.directory%"
+        },
+        "foo.test.timeoutMs": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 100,
+          "markdownDescription": "%config.test.timeoutMs%"
+        },
+        "foo.test.compare": {
+          "type": "string",
+          "enum": ["lenient", "exact", "tokens", "float"],
+          "markdownEnumDescriptions": [
+            "%config.test.compare.lenient%",
+            "%config.test.compare.exact%",
+            "%config.test.compare.tokens%",
+            "%config.test.compare.float%"
+          ],
+          "default": "lenient",
+          "markdownDescription": "%config.test.compare%"
+        },
+        "foo.test.floatTolerance": {
+          "type": "number",
+          "default": 0.000001,
+          "markdownDescription": "%config.test.floatTolerance%"
+        },
+        "foo.test.stopOnFirstFailure": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.test.stopOnFirstFailure%"
+        },
+        "foo.test.revealOutput": {
+          "type": "string",
+          "enum": ["onFailure", "always", "never"],
+          "default": "onFailure",
+          "markdownDescription": "%config.test.revealOutput%"
+        },
+        "foo.github.method": {
+          "type": "string",
+          "enum": ["api", "git"],
+          "markdownEnumDescriptions": [
+            "%config.github.method.api%",
+            "%config.github.method.git%"
+          ],
+          "default": "api",
+          "markdownDescription": "%config.github.method%"
+        },
+        "foo.github.repository": {
+          "type": "string",
+          "default": "",
+          "pattern": "^$|^[\\w.-]+/[\\w.-]+$",
+          "markdownDescription": "%config.github.repository%"
+        },
+        "foo.github.branch": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.github.branch%"
+        },
+        "foo.github.createIfMissing": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.github.createIfMissing%"
+        },
+        "foo.github.visibility": {
+          "type": "string",
+          "enum": ["private", "public"],
+          "default": "private",
+          "markdownDescription": "%config.github.visibility%"
+        },
+        "foo.github.localPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.github.localPath%"
+        },
+        "foo.github.push": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.github.push%"
+        },
+        "foo.github.directoryTemplate": {
+          "type": "string",
+          "default": "{lang}/{id}",
+          "markdownDescription": "%config.github.directoryTemplate%"
+        },
+        "foo.github.commitMessageTemplate": {
+          "type": "string",
+          "default": "[{langLabel}] BOJ {id}",
+          "markdownDescription": "%config.github.commitMessageTemplate%"
+        },
+        "foo.github.readmeTemplate": {
+          "type": "string",
+          "editPresentation": "multilineText",
+          "default": "# [{id}] {title}\n\n- Problem: {url}\n- Language: {langLabel}\n- Result: {result}\n- Date: {date}\n",
+          "markdownDescription": "%config.github.readmeTemplate%"
+        },
+        "foo.github.include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["source", "tests", "readme"]
+          },
+          "uniqueItems": true,
+          "default": ["source", "readme"],
+          "markdownDescription": "%config.github.include%"
+        },
+        "foo.github.trigger": {
+          "type": "string",
+          "enum": ["manual", "onTestsPass", "onMarkSolved"],
+          "markdownEnumDescriptions": [
+            "%config.github.trigger.manual%",
+            "%config.github.trigger.onTestsPass%",
+            "%config.github.trigger.onMarkSolved%"
+          ],
+          "default": "manual",
+          "markdownDescription": "%config.github.trigger%"
+        },
+        "foo.github.requireTestsPass": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.github.requireTestsPass%"
+        },
+        "foo.github.confirmBeforeUpload": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.github.confirmBeforeUpload%"
+        },
+        "foo.github.onExisting": {
+          "type": "string",
+          "enum": ["overwrite", "skip", "rename"],
+          "markdownEnumDescriptions": [
+            "%config.github.onExisting.overwrite%",
+            "%config.github.onExisting.skip%",
+            "%config.github.onExisting.rename%"
+          ],
+          "default": "overwrite",
+          "markdownDescription": "%config.github.onExisting%"
+        },
+        "foo.github.updateIndex": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.github.updateIndex%"
+        },
+        "foo.github.indexFile": {
+          "type": "string",
+          "default": "README.md",
+          "markdownDescription": "%config.github.indexFile%"
+        },
+        "foo.github.openAfterUpload": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.github.openAfterUpload%"
         }
       }
     }
