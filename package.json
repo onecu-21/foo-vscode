@@ -2,7 +2,7 @@
   "name": "foo-vscode",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "AndrewKim",
   "license": "MIT",
   "repository": {
