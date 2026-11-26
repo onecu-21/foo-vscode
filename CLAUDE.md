@@ -18,6 +18,8 @@ npm run watch
 npm run package          # typecheck + production build + vsce -> .vsix
 ```
 
+Releases go through `.github/workflows/publish.yml` (Marketplace Trusted Publishing as publisher `AndrewKim`): bump `version`, then push a matching `v<version>` tag. The publisher's policy names the workflow file.
+
 F5 (`.vscode/launch.json`) runs `npm: build` and launches an Extension Development Host.
 
 ## Architecture

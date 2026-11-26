@@ -1,0 +1,28 @@
+# Publishes to the VS Code Marketplace with Trusted Publishing (no stored token).
+# The publisher's policy names this file, so renaming it needs a policy update.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vsce publish --oidc --no-dependencies
