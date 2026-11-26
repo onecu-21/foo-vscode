@@ -37,7 +37,7 @@ F5 (`.vscode/launch.json`) runs `npm: build` and launches an Extension Developme
 Rules:
 - **State is read from TOML, never parsed from foo's stdout.** The installed foo 0.1.0 prints Korean only and has no `--lang` flag (newer foo has `--lang`/`FOO_LANG`). **Never write `state.toml`/`config.toml` directly.** foo validates them with `deny_unknown_fields` and invariant checks. All mutations go through the CLI.
 - ESM source (`"type": "module"`, `.ts` import extensions, `erasableSyntaxOnly`) bundled to CJS `dist/extension.cjs`. Keep syntax erasable (no enums or parameter properties) so `node --test` can run the TS directly.
-- Localization: contribution strings live in `package.nls.json`/`package.nls.ko.json`. Runtime strings use `vscode.l10n.t("English")` with Korean in `l10n/bundle.l10n.ko.json`, and the keys must match the English text exactly. Keep both languages in sync.
+- Localization: contribution strings live in `package.nls.json`/`package.nls.ko.json`. Runtime strings use `vscode.l10n.t("English")` with Korean in `l10n/bundle.l10n.ko.json`, and the keys must match the English text exactly. Keep both languages in sync, including `README.md` and `README.ko.md`.
 - Pure modules (`fooState.ts`, `judge.ts`, `uploadPlan.ts`) must not import `vscode`. Tests import them directly.
 
 ## Constraints inherited from `foo`
@@ -45,4 +45,4 @@ Rules:
 - **No network access to BOJ.** BOJ prohibits scraping. Never fetch or proxy BOJ pages, and don't add login or cookie handling. Workbooks come from user-saved HTML (`foo remember <URL> --html <file>`) or `--title`/`--problems`.
 - Out of scope upstream: login, auto-submit, collecting solutions, AI solving, test-case generation.
 - MSVC is intentionally rejected for C/C++ (`HeresyError`). Don't work around it.
-- foo CLI surface used here: `remember`, `start [index]` (1-based), `next`, `before`, `open <id>`, all with `--no-launch`, plus the hidden `__run` (cwd = problem folder) for tests. Problem folders are `<workspace>/<id>/` with `.vscode/`, `main.<ext>`, and `.foo-language`.
+- foo CLI surface used here: `remember`, `start [index]` (1-based), `next`, `before`, `open <id>`, `config`, `init` (the settings panel answers its prompts over stdin in the order language, compiler, VS Code, workspace; `configForm.ts`), all with `--no-launch`, plus the hidden `__run` (cwd = problem folder) for tests. Problem folders are `<workspace>/<id>/` with `.vscode/`, `main.<ext>`, and `.foo-language`.

@@ -8,6 +8,10 @@ import { parse } from "smol-toml";
 export interface FooConfig {
   language: string;
   workspace: string;
+  /** Absent means auto-detect. */
+  compiler?: string;
+  /** VS Code executable; absent means auto-detect. */
+  code?: string;
 }
 
 export interface Collection {
@@ -46,6 +50,8 @@ export function parseConfig(text: string): FooConfig {
   return {
     language: String(raw.language ?? ""),
     workspace: String(raw.workspace ?? ""),
+    ...(typeof raw.compiler === "string" ? { compiler: raw.compiler } : {}),
+    ...(typeof raw.code === "string" ? { code: raw.code } : {}),
   };
 }
 
@@ -107,7 +113,7 @@ export async function problemLanguage(config: FooConfig, id: number): Promise<st
   return text?.trim() || config.language;
 }
 
-const LANGUAGE_LABELS: Record<string, string> = {
+export const LANGUAGE_LABELS: Record<string, string> = {
   c: "C",
   cpp: "C++",
   python: "Python",
@@ -119,6 +125,10 @@ const LANGUAGE_LABELS: Record<string, string> = {
   kotlin: "Kotlin",
   csharp: "C#",
   cobol: "COBOL",
+  ruby: "Ruby",
+  swift: "Swift",
+  brainfuck: "Brainfuck",
+  aheui: "Aheui",
 };
 
 export function languageLabel(lang: string): string {
@@ -138,6 +148,10 @@ const SOURCE_NAMES: Record<string, string> = {
   kotlin: "Main.kt",
   csharp: "main.cs",
   cobol: "main.cob",
+  ruby: "main.rb",
+  swift: "main.swift",
+  brainfuck: "main.bf",
+  aheui: "main.aheui",
 };
 
 export function sourceName(lang: string): string | undefined {

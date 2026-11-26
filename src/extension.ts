@@ -11,18 +11,22 @@ import {
   loadConfig,
   loadState,
   problemDir,
+  problemIdFromDir,
   problemLanguage,
   problemUrl,
 } from "./fooState.ts";
 import {
   type Ctx,
   addTestCaseCommand,
+  copyAndRunCommand,
   importSamplesCommand,
   runTestsCommand,
+  setSolved,
   toggleSolvedCommand,
   uploadCommand,
 } from "./problemCommands.ts";
 import { StatusStore } from "./problemStatus.ts";
+import { openSettingsPanel } from "./settingsPanel.ts";
 import { type Node, WorkbookTree } from "./workbookTree.ts";
 
 let state: FooState = { activeUrl: undefined, collections: [] };
@@ -33,6 +37,19 @@ export function activate(context: vscode.ExtensionContext): void {
   const output = vscode.window.createOutputChannel("foo");
   const ctx: Ctx = { status: statusStore, output, getState: () => state };
   const tree = new WorkbookTree(statusStore);
+  const treeView = vscode.window.createTreeView("foo.workbooks", {
+    treeDataProvider: tree,
+    manageCheckboxStateManually: true,
+  });
+  treeView.onDidChangeCheckboxState((e) =>
+    guarded(async () => {
+      for (const [node, checked] of e.items) {
+        if (node.kind === "problem") {
+          await setSolved(ctx, node.id, checked === vscode.TreeItemCheckboxState.Checked, node);
+        }
+      }
+    }),
+  );
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
   status.command = "foo.menu";
 
@@ -44,6 +61,13 @@ export function activate(context: vscode.ExtensionContext): void {
       return;
     }
     tree.update(state);
+    // Gates the F5 keybinding to foo problem folders.
+    const folder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+    await vscode.commands.executeCommand(
+      "setContext",
+      "foo.inProblemFolder",
+      !!(config && folder && problemIdFromDir(config, folder) !== undefined),
+    );
     await updateStatus(status);
   };
 
@@ -59,7 +83,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand(id, (...args) => guarded(() => fn(...args)));
 
   context.subscriptions.push(
-    vscode.window.registerTreeDataProvider("foo.workbooks", tree),
+    treeView,
     status,
     watcher,
     reg("foo.refresh", refresh),
@@ -76,6 +100,8 @@ export function activate(context: vscode.ExtensionContext): void {
       }
     }),
     reg("foo.menu", menu),
+    reg("foo.copyAndRun", copyAndRunCommand),
+    reg("foo.settings", () => openSettingsPanel(context.extension.id, refresh)),
     reg("foo.runTests", (node?: Node) => runTestsCommand(ctx, node)),
     reg("foo.addTestCase", (node?: Node) => addTestCaseCommand(ctx, node)),
     reg("foo.importSamples", (node?: Node) => importSamplesCommand(ctx, node)),
@@ -242,6 +268,7 @@ async function menu(): Promise<void> {
     { label: `$(globe) ${vscode.l10n.t("Open in browser")}`, command: "foo.openInBrowser" },
     { label: `$(search) ${vscode.l10n.t("Open problem by number")}`, command: "foo.openProblem" },
     { label: `$(add) ${vscode.l10n.t("Add or select workbook")}`, command: "foo.remember" },
+    { label: `$(gear) ${vscode.l10n.t("foo Settings")}`, command: "foo.settings" },
   ];
   const pick = await vscode.window.showQuickPick(items);
   if (pick) {

@@ -93,6 +93,17 @@
         "category": "foo"
       },
       {
+        "command": "foo.copyAndRun",
+        "title": "%command.copyAndRun%",
+        "category": "foo"
+      },
+      {
+        "command": "foo.settings",
+        "title": "%command.settings%",
+        "category": "foo",
+        "icon": "$(gear)"
+      },
+      {
         "command": "foo.runTests",
         "title": "%command.runTests%",
         "category": "foo",
@@ -119,6 +130,13 @@
         "title": "%command.uploadToGitHub%",
         "category": "foo",
         "icon": "$(github)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "foo.copyAndRun",
+        "key": "f5",
+        "when": "foo.inProblemFolder && config.foo.copyOnF5 && debugState != 'stopped'"
       }
     ],
     "menus": {
@@ -157,6 +175,11 @@
           "command": "foo.refresh",
           "when": "view == foo.workbooks",
           "group": "navigation@7"
+        },
+        {
+          "command": "foo.settings",
+          "when": "view == foo.workbooks",
+          "group": "navigation@8"
         }
       ],
       "view/item/context": [
@@ -204,12 +227,12 @@
       "editor/title": [
         {
           "command": "foo.runTests",
-          "when": "resourceFilename =~ /^[mM]ain\\.(c|cpp|py|rs|java|go|js|kt|cs|cob)$/",
+          "when": "resourceFilename =~ /^[mM]ain\\.(c|cpp|py|rs|java|go|js|kt|cs|cob|rb|swift|bf|aheui)$/",
           "group": "navigation@1"
         },
         {
           "command": "foo.uploadToGitHub",
-          "when": "resourceFilename =~ /^[mM]ain\\.(c|cpp|py|rs|java|go|js|kt|cs|cob)$/",
+          "when": "resourceFilename =~ /^[mM]ain\\.(c|cpp|py|rs|java|go|js|kt|cs|cob|rb|swift|bf|aheui)$/",
           "group": "navigation@2"
         }
       ]
@@ -235,6 +258,11 @@
           ],
           "default": "currentWindow",
           "markdownDescription": "%config.openFolderIn%"
+        },
+        "foo.copyOnF5": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.copyOnF5%"
         },
         "foo.test.directory": {
           "type": "string",

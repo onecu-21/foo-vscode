@@ -7,10 +7,10 @@ export class FooError extends Error {}
  * Runs `foo --no-launch <args>`. The extension opens the folder and browser itself,
  * so foo must never launch them. Rejects with foo's stderr on a non-zero exit.
  */
-export function runFoo(args: string[]): Promise<string> {
+export function runFoo(args: string[], input?: string): Promise<string> {
   const exe = vscode.workspace.getConfiguration("foo").get<string>("executablePath") || "foo";
   return new Promise((resolve, reject) => {
-    execFile(exe, ["--no-launch", ...args], { windowsHide: true }, (err, stdout, stderr) => {
+    const child = execFile(exe, ["--no-launch", ...args], { windowsHide: true }, (err, stdout, stderr) => {
       if (err) {
         const code = (err as NodeJS.ErrnoException).code;
         if (code === "ENOENT") {
@@ -22,5 +22,10 @@ export function runFoo(args: string[]): Promise<string> {
       }
       resolve(stdout);
     });
+    if (input !== undefined) {
+      // foo may fail before reading every answer; its exit code reports that.
+      child.stdin?.on("error", () => {});
+      child.stdin?.end(input);
+    }
   });
 }

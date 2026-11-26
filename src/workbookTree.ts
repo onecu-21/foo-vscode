@@ -88,6 +88,10 @@ export class WorkbookTree implements vscode.TreeDataProvider<Node> {
           ? new vscode.ThemeIcon("error", new vscode.ThemeColor("testing.iconFailed"))
           : new vscode.ThemeIcon(node.current ? "debug-stackframe" : "circle-small");
     item.contextValue = "problem";
+    item.checkboxState = {
+      state: st.solved ? vscode.TreeItemCheckboxState.Checked : vscode.TreeItemCheckboxState.Unchecked,
+      tooltip: vscode.l10n.t("Accepted on BOJ"),
+    };
     item.command = {
       command: "foo.goToProblem",
       title: vscode.l10n.t("Open problem"),

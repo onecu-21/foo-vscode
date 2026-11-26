@@ -62,6 +62,37 @@ export async function resolveProblem(ctx: Ctx, node?: Node): Promise<{ id: numbe
 }
 
 // ---------------------------------------------------------------------------
+// F5: copy the source, then run
+// ---------------------------------------------------------------------------
+
+async function copySource(): Promise<void> {
+  const config = await requireConfig();
+  const dir = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+  const id = dir === undefined ? undefined : problemIdFromDir(config, dir);
+  if (id === undefined) {
+    return;
+  }
+  const name = sourceName(await problemLanguage(config, id));
+  if (!name) {
+    return;
+  }
+  // The open document, so the copy matches the editor even if saving failed.
+  const doc = await vscode.workspace.openTextDocument(path.join(problemDir(config, id), name));
+  await vscode.env.clipboard.writeText(doc.getText());
+  vscode.window.setStatusBarMessage(`$(clippy) ${vscode.l10n.t("Copied {0} to the clipboard.", name)}`, 3000);
+}
+
+export async function copyAndRunCommand(): Promise<void> {
+  await vscode.workspace.saveAll(false);
+  try {
+    await copySource();
+  } finally {
+    // A failed copy must not stop F5 from running.
+    await vscode.commands.executeCommand("workbench.action.debug.start");
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Local tests
 // ---------------------------------------------------------------------------
 
@@ -189,8 +220,12 @@ export async function toggleSolvedCommand(ctx: Ctx, node?: Node): Promise<void> 
   if (!p) {
     return;
   }
-  const solved = !ctx.status.get(p.id).solved;
-  await ctx.status.patch(p.id, { solved });
+  await setSolved(ctx, p.id, !ctx.status.get(p.id).solved, node);
+}
+
+/** Shared by the toggle command and the tree checkbox. */
+export async function setSolved(ctx: Ctx, id: number, solved: boolean, node?: Node): Promise<void> {
+  await ctx.status.patch(id, { solved });
   if (solved && vscode.workspace.getConfiguration("foo").get<string>("github.trigger") === "onMarkSolved") {
     await uploadCommand(ctx, node, true);
   }
