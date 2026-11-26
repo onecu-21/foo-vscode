@@ -14,12 +14,10 @@ VS Code 1.100 이상, `foo` CLI, 사용할 언어의 컴파일러 또는 인터�
 cargo install --git https://github.com/onecu-21/foo --locked
 ```
 
-이어서 이 저장소의 루트에서 확장을 빌드해 설치합니다.
+이어서 VS Code Marketplace에서 확장을 설치합니다.
 
 ```sh
-npm install
-npm run package
-code --install-extension foo-vscode-0.0.1.vsix
+code --install-extension AndrewKim.foo-vscode
 ```
 
 활동 표시줄의 **foo** 보기를 엽니다. `foo`를 아직 설정하지 않았다면 톱니바퀴 버튼을 눌러 언어와 작업 폴더를 고르고 저장합니다. 터미널에서 `foo init`을 실행하지 않아도 됩니다. VS Code가 `foo`를 찾지 못하면 `foo.executablePath`를 지정합니다.

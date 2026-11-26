@@ -14,12 +14,10 @@ You need VS Code 1.100 or later, the `foo` CLI, and a compiler or interpreter fo
 cargo install --git https://github.com/onecu-21/foo --locked
 ```
 
-Then build and install the extension from this repository's root:
+Then install the extension from the VS Code Marketplace:
 
 ```sh
-npm install
-npm run package
-code --install-extension foo-vscode-0.0.1.vsix
+code --install-extension AndrewKim.foo-vscode
 ```
 
 Open the **foo** view in the activity bar. If you haven't set up `foo` yet, press the gear button, choose a language and a workspace folder, and save. This replaces running `foo init` in a terminal. If VS Code can't find `foo`, set `foo.executablePath`.
