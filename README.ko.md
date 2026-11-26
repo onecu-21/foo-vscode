@@ -6,21 +6,52 @@
 
 백준 온라인 저지(BOJ)용 Rust CLI인 [`foo`](https://github.com/onecu-21/foo)에 GUI를 입힌 VS Code 확장입니다. 편집기 안에서 문제집을 살펴보고, 문제를 이동하고, 로컬 테스트를 실행하고, 풀이를 GitHub에 올립니다.
 
-## 설치와 시작
+## 설치 가이드
 
-VS Code 1.100 이상, `foo` CLI, 사용할 언어의 컴파일러 또는 인터프리터가 필요합니다. `foo`는 Rust의 Cargo로 설치합니다.
+[VS Code](https://code.visualstudio.com/) 1.100 이상, `foo` CLI, 사용할 언어의 컴파일러 또는 인터프리터가 필요합니다. 확장에는 `foo`와 컴파일러가 포함되어 있지 않습니다.
+
+### 1. 컴파일러 또는 인터프리터 설치
+
+| 언어 | 설치할 것 |
+| --- | --- |
+| C, C++ | [LLVM Clang](https://releases.llvm.org/)과 운영체제의 링커 및 라이브러리 (Windows는 Visual Studio Build Tools의 C++ 도구). MSVC 자체는 컴파일러로 지정할 수 없습니다. |
+| Python | [Python 3](https://www.python.org/downloads/) |
+| Java | JDK 21 이상 |
+| 그 밖의 언어 | [`foo`의 언어 표](https://github.com/onecu-21/foo/blob/HEAD/README.ko.md) 참고 |
+
+### 2. `foo` CLI 설치
+
+[rustup](https://rustup.rs/)으로 Rust stable을 설치하고, 터미널을 새로 연 뒤 실행합니다.
 
 ```sh
 cargo install --git https://github.com/onecu-21/foo --locked
+foo --version
 ```
 
-이어서 VS Code Marketplace에서 확장을 설치합니다.
+나중에 `foo`를 업데이트할 때도 같은 `cargo install` 명령을 실행합니다.
+
+### 3. 확장 설치
+
+VS Code에서 확장 보기(`Ctrl+Shift+X`, macOS는 `Cmd+Shift+X`)를 열고 `AndrewKim.foo-vscode`를 검색해 **설치**를 누릅니다. [Marketplace 페이지](https://marketplace.visualstudio.com/items?itemName=AndrewKim.foo-vscode)에서 설치하거나 다음 명령을 실행해도 됩니다.
 
 ```sh
 code --install-extension AndrewKim.foo-vscode
 ```
 
-활동 표시줄의 **foo** 보기를 엽니다. `foo`를 아직 설정하지 않았다면 톱니바퀴 버튼을 눌러 언어와 작업 폴더를 고르고 저장합니다. 터미널에서 `foo init`을 실행하지 않아도 됩니다. VS Code가 `foo`를 찾지 못하면 `foo.executablePath`를 지정합니다.
+### 4. 초기 설정
+
+1. 새로 설치한 도구를 인식하도록 VS Code를 다시 시작합니다.
+2. 활동 표시줄의 **foo** 보기를 열고 톱니바퀴 버튼을 누릅니다.
+3. 기본 언어와 작업 폴더를 고르고 저장합니다. 터미널에서 `foo init`을 실행하지 않아도 됩니다. 컴파일러와 VS Code 경로는 비워 두면 자동으로 찾습니다.
+4. **추가**로 문제집을 등록한 뒤 **시작**을 누릅니다.
+
+### 문제 해결
+
+| 증상 | 해결 방법 |
+| --- | --- |
+| `foo`를 찾지 못함 | VS Code를 다시 시작합니다. 그래도 안 되면 `foo.executablePath`에 전체 경로를 지정합니다. 보통 `~/.cargo/bin/foo`(`~`는 실제 경로로 풀어서 입력), Windows는 `%USERPROFILE%\.cargo\bin\foo.exe`(변수도 실제 경로로 입력)입니다. |
+| 컴파일러나 실행 도구를 찾지 못함 | `PATH`에 추가하고 VS Code를 다시 시작하거나, 설정 화면에서 실행 파일을 선택합니다. |
+| `F5`를 눌러도 출력이 없음 | 프로그램이 무언가를 출력하는지 확인합니다. 새 문제는 빈 템플릿으로 시작합니다. 이전 실행이 터미널에서 입력을 기다리고 있으면 그 터미널을 닫고 다시 실행합니다. |
 
 ## 문제집 등록과 풀이
 

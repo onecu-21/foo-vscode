@@ -6,21 +6,52 @@ English · [한국어](README.ko.md)
 
 A VS Code extension that puts a GUI on [`foo`](https://github.com/onecu-21/foo), a Rust CLI for [Baekjoon Online Judge (BOJ)](https://www.acmicpc.net). Browse your workbooks, move between problems, run local test cases, and upload solutions to GitHub without leaving the editor.
 
-## Install and get started
+## Installation guide
 
-You need VS Code 1.100 or later, the `foo` CLI, and a compiler or interpreter for your language. Install `foo` with Rust's Cargo:
+You need [VS Code](https://code.visualstudio.com/) 1.100 or later, the `foo` CLI, and a compiler or interpreter for your language. The extension doesn't include `foo` or any compiler.
+
+### 1. Install a compiler or interpreter
+
+| Language | What to install |
+| --- | --- |
+| C, C++ | [LLVM Clang](https://releases.llvm.org/) and your platform's linker and libraries (on Windows, the C++ tools of Visual Studio Build Tools). MSVC itself is not accepted as the compiler. |
+| Python | [Python 3](https://www.python.org/downloads/) |
+| Java | JDK 21 or later |
+| Others | See [`foo`'s language table](https://github.com/onecu-21/foo#running-in-vs-code). |
+
+### 2. Install the `foo` CLI
+
+Install stable Rust with [rustup](https://rustup.rs/), open a new terminal, and run:
 
 ```sh
 cargo install --git https://github.com/onecu-21/foo --locked
+foo --version
 ```
 
-Then install the extension from the VS Code Marketplace:
+To update `foo` later, run the `cargo install` command again.
+
+### 3. Install the extension
+
+In VS Code, open the Extensions view (`Ctrl+Shift+X`, or `Cmd+Shift+X` on macOS), search for `AndrewKim.foo-vscode`, and press **Install**. You can also [open it in the Marketplace](https://marketplace.visualstudio.com/items?itemName=AndrewKim.foo-vscode) or run:
 
 ```sh
 code --install-extension AndrewKim.foo-vscode
 ```
 
-Open the **foo** view in the activity bar. If you haven't set up `foo` yet, press the gear button, choose a language and a workspace folder, and save. This replaces running `foo init` in a terminal. If VS Code can't find `foo`, set `foo.executablePath`.
+### 4. Set up
+
+1. Restart VS Code so it sees the newly installed tools.
+2. Open the **foo** view in the activity bar and press the gear button.
+3. Choose your default language and a workspace folder, then save. This replaces running `foo init` in a terminal. Leave the compiler and VS Code paths empty to auto-detect them.
+4. Press **Add** to register a workbook, then **Start**.
+
+### Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| `foo` is not found | Restart VS Code. If it still fails, set `foo.executablePath` to the full path, usually `.cargo/bin/foo` in your home folder (`.cargo\bin\foo.exe` on Windows). Write the path out without `~` or `%USERPROFILE%`. |
+| Compiler or runtime was not found | Add it to `PATH` and restart VS Code, or choose its executable in the settings screen. |
+| `F5` shows no output | Check that your program prints something; a new problem starts from an empty template. If an earlier run is still waiting for input in the terminal, close that terminal and try again. |
 
 ## Workbooks and solving
 
