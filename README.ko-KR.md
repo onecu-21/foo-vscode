@@ -17,7 +17,7 @@
 | C, C++ | [LLVM Clang](https://releases.llvm.org/)과 운영체제의 링커 및 라이브러리 (Windows는 Visual Studio Build Tools의 C++ 도구). MSVC 자체는 컴파일러로 지정할 수 없습니다. |
 | Python | [Python 3](https://www.python.org/downloads/) |
 | Java | JDK 21 이상 |
-| 그 밖의 언어 | [`foo`의 언어 표](https://github.com/onecu-21/foo/blob/HEAD/README.ko.md) 참고 |
+| 그 밖의 언어 | [`foo`의 언어 표](https://github.com/onecu-21/foo/blob/HEAD/README.ko-KR.md) 참고 |
 
 ### 2. `foo` CLI 설치
 

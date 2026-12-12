@@ -2,7 +2,7 @@
 
 **Less setup. More solving.**
 
-English · [한국어](README.ko.md)
+English · [한국어](README.ko-KR.md)
 
 A VS Code extension that puts a GUI on [`foo`](https://github.com/onecu-21/foo), a Rust CLI for [Baekjoon Online Judge (BOJ)](https://www.acmicpc.net). Browse your workbooks, move between problems, run local test cases, and upload solutions to GitHub without leaving the editor.
 

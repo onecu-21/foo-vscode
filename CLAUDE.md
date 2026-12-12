@@ -39,7 +39,7 @@ F5 (`.vscode/launch.json`) runs `npm: build` and launches an Extension Developme
 Rules:
 - **State is read from TOML, never parsed from foo's stdout.** The installed foo 0.1.0 prints Korean only and has no `--lang` flag (newer foo has `--lang`/`FOO_LANG`). **Never write `state.toml`/`config.toml` directly.** foo validates them with `deny_unknown_fields` and invariant checks. All mutations go through the CLI.
 - ESM source (`"type": "module"`, `.ts` import extensions, `erasableSyntaxOnly`) bundled to CJS `dist/extension.cjs`. Keep syntax erasable (no enums or parameter properties) so `node --test` can run the TS directly.
-- Localization: contribution strings live in `package.nls.json`/`package.nls.ko.json`. Runtime strings use `vscode.l10n.t("English")` with Korean in `l10n/bundle.l10n.ko.json`, and the keys must match the English text exactly. Keep both languages in sync, including `README.md` and `README.ko.md`.
+- Localization: contribution strings live in `package.nls.json`/`package.nls.ko.json`. Runtime strings use `vscode.l10n.t("English")` with Korean in `l10n/bundle.l10n.ko.json`, and the keys must match the English text exactly. Keep both languages in sync, including `README.md` and `README.ko-KR.md`.
 - Pure modules (`fooState.ts`, `judge.ts`, `uploadPlan.ts`) must not import `vscode`. Tests import them directly.
 
 ## Constraints inherited from `foo`
